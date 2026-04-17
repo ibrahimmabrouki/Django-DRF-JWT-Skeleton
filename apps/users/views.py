@@ -9,6 +9,7 @@ from .serializers import (
     LoginSerializer,
     UserSerializer,
     LogoutSerializer,
+    RefreshTokenSerializer,
 )
 
 
@@ -61,7 +62,6 @@ class LoginView(APIView):
         user = serializer.validated_data["user"]
         refresh = RefreshToken.for_user(user)
 
-
         # =>So serializer job = validate login
         # =>view job = create tokens and return response
         return Response(
@@ -89,6 +89,22 @@ class LogoutView(APIView):
         return Response(
             {"message": "Logout successful"},
             status=status.HTTP_200_OK,
+        )
+
+
+class RefreshTokenView(APIView):
+    def post(self, request):
+        serializer = RefreshTokenSerializer(data=request.data)
+        serializer.is_valid(raise_exception=True)
+
+        refresh_token = serializer.validated_data["refresh"]
+        token = RefreshToken(refresh_token)
+
+        return Response(
+            {
+                "access": str(token.access_token),
+            },
+            status=status.HTTP_200_OK
         )
 
 

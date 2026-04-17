@@ -114,6 +114,9 @@ class LogoutSerializer(serializers.Serializer):
     refresh = serializers.CharField()
     # So this serializer validates that the request contains the refresh token string.
 
+class RefreshTokenSerializer(serializers.Serializer):
+    refresh = serializers.CharField()
+
 
 
 # Register serializer
