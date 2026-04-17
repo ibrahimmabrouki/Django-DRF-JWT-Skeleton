@@ -1,0 +1,54 @@
+Switched from session-based auth => Django Rest Framework + Jwt
+since in the session based the client wont have access to the session info and these info are only generated in the server running the backend 
+so if multiple server hosting the logic this is not good for scalability => the best what we can do is changing to jwt because it works accross multiple servers 
+
+libraries: 
+1- Django Rest Framework since since Django views are not specified for apis but DRF provides API views, request.data, serializer, authentication classes, permission classes(equivelent to middleware) and consitant API response
+2- djangorestframework-simplejwt since it provides a JWT authentication backend for DRF and ready-made views for issuing and refreshing tokens.
+
+No need to change the custom user model since here I am applying changes to authentication logic and not what the user actully is
+
+
+
+
+
+For an e-commerce backend with Angular, a clean beginner architecture is:
+
+- custom User model with email login
+- DRF for API endpoints
+- Simple JWT for access/refresh tokens
+- DRF authentication class globally in settings
+- DRF permission classes on protected endpoints
+- optional blacklist app for logout
+
+That gives you:
+
+- register endpoint you control
+- token login endpoint
+- refresh endpoint
+- protected /me, cart, orders, wishlist endpoints
+- easy Angular integration with bearer tokens
+
+
+Middlewares: in node Framework we used to write a seprate custom Middlewares
+but here in Django we can use :
+- authentication class: identifies the user from the token
+- permission class: decides whether the request is allowed
+
+install the libraries: 
+python -m pip install djangorestframework
+python -m pip install djangorestframework-simplejwt
+
+
+DRF is Django REST Framework, a toolkit for building Web APIs in Django. It gives you API views, serializers, request parsing, authentication hooks, and permission classes that are designed for JSON APIs rather than server-rendered HTML.
+
+Simple JWT is the package that plugs JWT auth into DRF. It provides standard views for issuing and refreshing tokens and a JWT authentication class that DRF uses to identify the user from a bearer token.
+
+What “DRF style” means
+
+It means instead of using plain Django views for your API, you use:
+
+- serializers for validation and converting data
+- APIView for request/response handling
+- permission classes for protection
+- JWTAuthentication for reading the token and setting request.user

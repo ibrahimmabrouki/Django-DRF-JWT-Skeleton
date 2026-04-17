@@ -16,10 +16,23 @@ Including another URLconf
 """
 from django.contrib import admin
 from django.urls import include, path
-from django.urls import include
-
+from rest_framework_simplejwt.views import (
+    TokenObtainPairView,
+    TokenRefreshView,
+    TokenVerifyView,
+)
 
 urlpatterns = [
     path('admin/', admin.site.urls),
+
+
+    # Those built-in views are exactly what the Simple JWT docs recommend adding. 
+    # TokenObtainPairView returns an access token and refresh token; 
+    # TokenRefreshView exchanges a refresh token for a new access token; 
+    # TokenVerifyView is optional.
+    path('api/token/', TokenObtainPairView.as_view(), name='token_obtain_pair'),
+    path('api/token/refresh/', TokenRefreshView.as_view(), name='token_refresh'),
+    path('api/token/verify/', TokenVerifyView.as_view(), name='token_verify'),
+
     path('api/users/', include('apps.users.urls')),
 ]
