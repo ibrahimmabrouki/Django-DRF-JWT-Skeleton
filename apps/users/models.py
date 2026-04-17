@@ -63,4 +63,3 @@ class User(AbstractUser):
 # 3- it allows us to easily create superusers and manage permissions and groups
     # => what we can do later on is to create different users with different permsissions or access levels on some resources
 # 4- it provides built-in support for sessions and authentication backends
-    #
